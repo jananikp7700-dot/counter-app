@@ -1,23 +1,54 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
 
 function App() {
+  const [count, setCount] = useState(0);
+
+  // Increment Function
+  const increment = () => {
+    setCount((prevCount) => prevCount + 1);
+  };
+
+  // Decrement Function
+  const decrement = () => {
+    if (count > 0) {
+      setCount((prevCount) => prevCount - 1);
+    }
+  };
+
+  // Reset Function
+  const reset = () => {
+    setCount(0);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container">
+      <h1>Counter Application</h1>
+
+      <div className="counter">{count}</div>
+
+      <p className="message">
+        {count === 0
+          ? "Minimum limit reached"
+          : "Counter is active"}
+      </p>
+
+      <div className="buttons">
+        <button onClick={increment}>
+          Increment
+        </button>
+
+        <button
+          onClick={decrement}
+          disabled={count === 0}
         >
-          Learn React
-        </a>
-      </header>
+          Decrement
+        </button>
+
+        <button onClick={reset}>
+          Reset
+        </button>
+      </div>
     </div>
   );
 }
